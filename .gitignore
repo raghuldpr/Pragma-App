@@ -1,0 +1,17 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+*.wasm
+
+# Local reference clones
+_refs/
+
+# Cloudflare Wrangler & local secrets
+.wrangler/
+.dev.vars
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
