@@ -64,7 +64,10 @@ npx wrangler secret put SESSION_SECRET
 npm run deploy
 ```
 
-Wrangler will bundle `src/worker.ts`, `wasm/pragma_core.wasm`, and the `public/` static assets directory, and publish the application to `https://pragma-task-manager.<your-subdomain>.workers.dev`.
+Wrangler bundles `src/worker.ts`, `wasm/pragma_core.wasm`, and the `public/` static assets directory, publishing the application to:
+- **Production URL**: `https://pragma.innovatexcrew.workers.dev`
+- **Worker Name**: `pragma`
+- **D1 Database**: `pragma-db` (`39cab171-1dcb-4f21-be1d-12acbf981857`)
 
 ---
 

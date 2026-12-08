@@ -1,5 +1,7 @@
 # PRAGMA — A Secure and Lightweight Web-Based Task Management System
 
+**Live Production URL**: https://pragma.innovatexcrew.workers.dev
+
 **PRAGMA** is a full-stack task management system modernized from its original C + Apache CGI + MySQL + XAMPP + Ngrok architecture to run natively on **Cloudflare Workers**, **C compiled to WebAssembly (Wasm)**, and **Cloudflare D1**, while preserving the original PRAGMA editorial visual identity.
 
 ---
