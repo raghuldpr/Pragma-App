@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PRAGMA — Task Management Dashboard" />
+  <title>PRAGMA — Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="topnav">
+    <div class="nav-left">
+      <button type="button" class="menu-toggle" aria-label="Toggle navigation menu" onclick="toggleSidebar()">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="nav-brand" href="/dashboard.html">
+        <img src="/assets/favicon.svg" alt="PRAGMA emblem" width="24" height="24" />
+        <span>Pr<em>ag</em>ma</span>
+      </a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user">Signed in as <span id="nav-name">...</span></div>
+      <button type="button" class="logout-btn" onclick="doLogout()">Sign Out</button>
+    </div>
+  </nav>
+
+  <div class="page">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Views</div>
+        <nav class="sidebar-nav" aria-label="Task Views">
+          <a class="active" data-filter="all" onclick="setFilter('all')">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            All Tasks
+          </a>
+          <a data-filter="pending" onclick="setFilter('pending')">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Pending
+          </a>
+          <a data-filter="done" onclick="setFilter('done')">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Completed
+          </a>
+          <a data-filter="high" onclick="setFilter('high')">
+            <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Urgent
+          </a>
+          <a data-filter="overdue" onclick="setFilter('overdue')">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Overdue
+          </a>
+          <a data-filter="today" onclick="setFilter('today')">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Due Today
+          </a>
+        </nav>
+      </div>
+
+      <div class="stat-strip">
+        <div class="sidebar-label">Overview</div>
+        <div class="stat-row">
+          <span class="label">Total</span>
+          <span class="val" id="stat-total">—</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">Done</span>
+          <span class="val sage" id="stat-done">—</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">Urgent</span>
+          <span class="val rust" id="stat-urgent">—</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">Due Today</span>
+          <span class="val gold" id="stat-today">—</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">My <em>Tasks</em></h1>
+          <p class="page-date" id="today-date"></p>
+        </div>
+        <div class="completion-pill">
+          <div class="completion-top">
+            <span>Completion</span>
+            <strong id="completion-pct">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="completion-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics Cards -->
+      <section class="stats-grid" aria-label="Task Statistics">
+        <div class="stat-card">
+          <div class="stat-card-label">Total</div>
+          <div class="stat-card-val" id="card-total">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Completed</div>
+          <div class="stat-card-val sage" id="card-done">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Pending</div>
+          <div class="stat-card-val" id="card-pending">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Urgent</div>
+          <div class="stat-card-val rust" id="card-urgent">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Overdue</div>
+          <div class="stat-card-val rust" id="card-overdue">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Due Today</div>
+          <div class="stat-card-val gold" id="card-today">0</div>
+        </div>
+      </section>
+
+      <!-- Add Task Card -->
+      <form class="add-card" onsubmit="addTask(event)">
+        <div class="add-card-header">New Task</div>
+        <div class="add-form-row">
+          <input type="text" id="task-title" class="add-input"
+                 placeholder="What needs to be done?" aria-label="Task title" style="flex:3" required />
+          <select id="task-category" class="add-select" aria-label="Task category">
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="health">Health</option>
+            <option value="finance">Finance</option>
+            <option value="learning">Learning</option>
+            <option value="other">Other</option>
+          </select>
+          <select id="task-priority" class="add-select" aria-label="Task priority">
+            <option value="3">High</option>
+            <option value="2" selected>Medium</option>
+            <option value="1">Low</option>
+          </select>
+          <input type="date" id="task-due" class="add-input" aria-label="Due date" style="flex:none;width:155px" />
+          <button type="submit" class="add-btn">+ Add</button>
+        </div>
+        <div class="add-form-row">
+          <input type="text" id="task-desc" class="add-input"
+                 placeholder="Optional notes or description..." aria-label="Task description" />
+        </div>
+      </form>
+
+      <!-- Controls & Filter Bar -->
+      <div class="controls-row">
+        <div class="filter-bar" role="group" aria-label="Task status filters">
+          <button type="button" class="filter-chip active" data-filter="all" onclick="setFilter('all')">All</button>
+          <button type="button" class="filter-chip" data-filter="pending" onclick="setFilter('pending')">Pending</button>
+          <button type="button" class="filter-chip" data-filter="done" onclick="setFilter('done')">Done</button>
+          <button type="button" class="filter-chip" data-filter="high" onclick="setFilter('high')">Urgent</button>
+          <button type="button" class="filter-chip" data-filter="overdue" onclick="setFilter('overdue')">Overdue</button>
+          <button type="button" class="filter-chip" data-filter="today" onclick="setFilter('today')">Today</button>
+        </div>
+
+        <div class="search-sort-bar">
+          <input type="search" id="search-input" class="search-input"
+                 placeholder="Search tasks..." aria-label="Search tasks" oninput="onSearchChange()" />
+          <select id="category-filter" class="add-select compact-select" aria-label="Filter by category" onchange="onCategoryFilterChange()">
+            <option value="all">All Categories</option>
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="health">Health</option>
+            <option value="finance">Finance</option>
+            <option value="learning">Learning</option>
+            <option value="other">Other</option>
+          </select>
+          <select id="sort-select" class="add-select compact-select" aria-label="Sort tasks" onchange="onSortChange()">
+            <option value="priority">Sort: Priority</option>
+            <option value="due">Sort: Due Date</option>
+            <option value="created">Sort: Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Task List -->
+      <div class="task-list" id="task-list" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <!-- Edit Task Modal -->
+  <div class="modal-backdrop" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <form class="modal-dialog" onsubmit="saveEditTask(event)">
+      <h2 class="modal-title" id="edit-modal-title">Edit Task</h2>
+      <input type="hidden" id="edit-id" />
+
+      <div class="modal-field">
+        <label class="modal-label" for="edit-title">Title</label>
+        <input type="text" id="edit-title" class="add-input" style="width:100%" required />
+      </div>
+
+      <div class="modal-field">
+        <label class="modal-label" for="edit-desc">Description</label>
+        <input type="text" id="edit-desc" class="add-input" style="width:100%" />
+      </div>
+
+      <div class="add-form-row">
+        <div class="modal-field" style="flex:1">
+          <label class="modal-label" for="edit-category">Category</label>
+          <select id="edit-category" class="add-select" style="width:100%">
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="health">Health</option>
+            <option value="finance">Finance</option>
+            <option value="learning">Learning</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="modal-field" style="flex:1">
+          <label class="modal-label" for="edit-priority">Priority</label>
+          <select id="edit-priority" class="add-select" style="width:100%">
+            <option value="3">High</option>
+            <option value="2">Medium</option>
+            <option value="1">Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="add-form-row">
+        <div class="modal-field" style="flex:1">
+          <label class="modal-label" for="edit-status">Status</label>
+          <select id="edit-status" class="add-select" style="width:100%">
+            <option value="pending">Pending</option>
+            <option value="done">Completed</option>
+          </select>
+        </div>
+        <div class="modal-field" style="flex:1">
+          <label class="modal-label" for="edit-due">Due Date</label>
+          <input type="date" id="edit-due" class="add-input" style="width:100%" />
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+        <button type="submit" class="add-btn">Save Changes</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-dialog">
+      <h2 class="modal-title" id="delete-modal-title">Delete Task</h2>
+      <p style="font-size:0.75rem;color:var(--ash);line-height:1.6;">
+        Are you sure you want to permanently delete this task? This action cannot be undone.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+        <button type="button" class="btn-danger" onclick="confirmDeleteTask()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

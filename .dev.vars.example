@@ -1,0 +1,7 @@
+# Local development environment variables for Wrangler
+# Copy this file to .dev.vars for local overrides (never commit .dev.vars)
+
+APP_NAME=PRAGMA
+SESSION_TTL_HOURS=24
+# Optional secret pepper for additional token/session hardening in production:
+# SESSION_SECRET=replace-with-random-64-char-hex-string

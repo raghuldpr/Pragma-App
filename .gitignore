@@ -2,14 +2,17 @@
 node_modules/
 dist/
 build/
-*.wasm
 
-# Local reference clones
+# Local reference clones (never commit reference repos)
 _refs/
 
 # Cloudflare Wrangler & local secrets
 .wrangler/
 .dev.vars
+
+# Compiled test binaries
+tests/*.out
+tests/test_c_core
 
 # OS & editor files
 .DS_Store

@@ -1,0 +1,26 @@
+{
+  "name": "pragma-task-manager",
+  "version": "2.0.0",
+  "description": "PRAGMA — A Secure and Lightweight Web-Based Task Management System (Cloudflare Workers + WebAssembly + D1)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:wasm": "bash scripts/build-wasm.sh",
+    "build": "npm run build:wasm",
+    "dev": "wrangler dev",
+    "start": "wrangler dev --port 8787",
+    "deploy": "npm run build:wasm && wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply pragma-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply pragma-db --remote",
+    "typecheck": "tsc --noEmit",
+    "test:c": "bash scripts/test-c.sh",
+    "test:wasm": "node tests/test-wasm.mjs",
+    "test:api": "node tests/test-api.mjs",
+    "test": "npm run test:c && npm run build:wasm && npm run test:wasm && npm run typecheck && npm run test:api"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^3.105.0"
+  }
+}
