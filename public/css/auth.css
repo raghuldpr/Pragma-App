@@ -4,23 +4,26 @@
 :root {
   --ink:    #110f0d;
   --ink2:   #2e2a26;
-  --ash:    #7a7168;
+  --ash:    #4a433c;
+  --ash-dark-bg: #b8afa5;
   --cream:  #f4efe5;
   --paper:  #faf7f1;
   --gold:   #c8a44a;
   --gold-l: #e5c878;
   --rust:   #b04e28;
   --sage:   #5a7a5e;
-  --border: rgba(17,15,13,0.1);
+  --border: rgba(17,15,13,0.14);
   --shadow: 0 4px 32px rgba(17,15,13,0.1);
 }
 
 html, body {
   height: 100%;
   font-family: 'DM Mono', monospace;
+  font-weight: 400;
   background: var(--ink);
   color: var(--ink);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 .page {
@@ -81,7 +84,7 @@ html, body {
 .brand-wordmark {
   font-family: 'Cormorant Garamond', serif;
   font-size: 3.8rem;
-  font-weight: 300;
+  font-weight: 500;
   letter-spacing: 0.12em;
   color: var(--paper);
   line-height: 1;
@@ -93,10 +96,11 @@ html, body {
 }
 
 .brand-tagline {
-  font-size: 0.6rem;
-  letter-spacing: 0.4em;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
   text-transform: uppercase;
-  color: var(--ash);
+  color: var(--ash-dark-bg);
   margin-top: 10px;
 }
 
@@ -140,16 +144,16 @@ html, body {
 
 .feature-text h3 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.05rem;
-  font-weight: 400;
+  font-size: 1.15rem;
+  font-weight: 500;
   color: var(--paper);
   margin-bottom: 2px;
 }
 
 .feature-text p {
-  font-size: 0.68rem;
-  color: var(--ash);
-  letter-spacing: 0.05em;
+  font-size: 0.74rem;
+  color: var(--ash-dark-bg);
+  letter-spacing: 0.04em;
   line-height: 1.6;
 }
 
@@ -157,10 +161,10 @@ html, body {
   position: absolute;
   bottom: 40px;
   left: 72px;
-  font-size: 0.58rem;
-  letter-spacing: 0.2em;
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(122,113,104,0.65);
+  color: var(--ash-dark-bg);
 }
 
 /* ── Right Panel ─────────────────────────────────────────────────────── */
@@ -240,16 +244,16 @@ html, body {
 
 .form-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 2.2rem;
-  font-weight: 300;
+  font-size: 2.3rem;
+  font-weight: 500;
   color: var(--ink);
   margin-bottom: 6px;
 }
 
 .form-subtitle {
-  font-size: 0.67rem;
+  font-size: 0.75rem;
   color: var(--ash);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   margin-bottom: 32px;
 }
 
@@ -257,10 +261,11 @@ html, body {
 
 .form-label {
   display: block;
-  font-size: 0.58rem;
-  letter-spacing: 0.25em;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--ash);
+  color: var(--ink2);
   margin-bottom: 8px;
 }
 
@@ -270,14 +275,15 @@ html, body {
   border: 1px solid var(--border);
   background: white;
   font-family: 'DM Mono', monospace;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
+  font-weight: 400;
   color: var(--ink);
   outline: none;
   border-radius: 1px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.form-input::placeholder { color: #c0b8ad; }
+.form-input::placeholder { color: #8b8278; }
 
 .form-input:focus {
   border-color: var(--gold);

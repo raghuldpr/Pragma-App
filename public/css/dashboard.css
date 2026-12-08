@@ -4,23 +4,27 @@
 :root {
   --ink:    #110f0d;
   --ink2:   #2e2a26;
-  --ash:    #7a7168;
+  --ash:    #4a433c;
+  --ash-dark-bg: #b8afa5;
   --cream:  #f4efe5;
   --paper:  #faf7f1;
   --white:  #ffffff;
   --gold:   #c8a44a;
+  --gold-d: #9a7420;
   --gold-l: #e5c878;
-  --rust:   #b04e28;
-  --sage:   #5a7a5e;
-  --border: rgba(17,15,13,0.1);
+  --rust:   #a83c18;
+  --sage:   #3f6344;
+  --border: rgba(17,15,13,0.14);
   --shadow: 0 2px 16px rgba(17,15,13,0.07);
 }
 
 html, body {
   height: 100%;
   font-family: 'DM Mono', monospace;
+  font-weight: 400;
   background: var(--paper);
   color: var(--ink);
+  -webkit-font-smoothing: antialiased;
 }
 
 /* ── Top Nav ─────────────────────────────────────────────────────────── */
@@ -64,8 +68,8 @@ html, body {
   align-items: center;
   gap: 10px;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.6rem;
-  font-weight: 300;
+  font-size: 1.7rem;
+  font-weight: 500;
   letter-spacing: 0.1em;
   color: var(--paper);
   text-decoration: none;
@@ -76,10 +80,11 @@ html, body {
 .nav-right { display: flex; align-items: center; gap: 20px; }
 
 .nav-user {
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ash);
+  color: var(--ash-dark-bg);
 }
 
 .nav-user span { color: var(--gold-l); }
@@ -87,11 +92,12 @@ html, body {
 .logout-btn {
   padding: 7px 16px;
   background: transparent;
-  border: 1px solid rgba(200,164,74,0.3);
-  color: var(--gold);
+  border: 1px solid rgba(200,164,74,0.45);
+  color: var(--gold-l);
   font-family: 'DM Mono', monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.2em;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   cursor: pointer;
   transition: all 0.2s;
@@ -121,8 +127,9 @@ html, body {
 }
 
 .sidebar-label {
-  font-size: 0.55rem;
-  letter-spacing: 0.3em;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--ash);
   margin-bottom: 12px;
@@ -134,9 +141,10 @@ html, body {
   gap: 12px;
   padding: 10px 12px;
   text-decoration: none;
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  color: var(--ash);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--ink2);
   border-radius: 1px;
   transition: all 0.15s;
   cursor: pointer;
@@ -169,21 +177,22 @@ html, body {
 .stat-row:last-child { border: none; }
 
 .stat-row .label {
-  font-size: 0.58rem;
-  letter-spacing: 0.15em;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ash);
 }
 
 .stat-row .val {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-size: 1.45rem;
+  font-weight: 700;
   color: var(--ink);
   line-height: 1;
 }
 
-.stat-row .val.gold { color: var(--gold); }
+.stat-row .val.gold { color: var(--gold-d); }
 .stat-row .val.rust { color: var(--rust); }
 .stat-row .val.sage { color: var(--sage); }
 
@@ -205,17 +214,18 @@ html, body {
 
 .page-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 2.7rem;
-  font-weight: 300;
+  font-size: 2.8rem;
+  font-weight: 500;
   color: var(--ink);
   line-height: 1;
 }
 
-.page-title em { font-style: italic; color: var(--gold); }
+.page-title em { font-style: italic; color: var(--gold-d); }
 
 .page-date {
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ash);
   margin-top: 6px;
@@ -231,8 +241,9 @@ html, body {
 .completion-top {
   display: flex;
   justify-content: space-between;
-  font-size: 0.58rem;
-  letter-spacing: 0.16em;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ash);
   margin-bottom: 6px;
@@ -268,8 +279,9 @@ html, body {
 }
 
 .stat-card-label {
-  font-size: 0.55rem;
-  letter-spacing: 0.18em;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--ash);
   margin-bottom: 6px;
@@ -277,15 +289,15 @@ html, body {
 
 .stat-card-val {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.9rem;
-  font-weight: 600;
+  font-size: 2rem;
+  font-weight: 700;
   color: var(--ink);
   line-height: 1;
 }
 
 .stat-card-val.sage { color: var(--sage); }
 .stat-card-val.rust { color: var(--rust); }
-.stat-card-val.gold { color: var(--gold); }
+.stat-card-val.gold { color: var(--gold-d); }
 
 /* ── Add Task Form ───────────────────────────────────────────────────── */
 .add-card {
@@ -297,10 +309,11 @@ html, body {
 }
 
 .add-card-header {
-  font-size: 0.58rem;
-  letter-spacing: 0.28em;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--ash);
+  color: var(--ink2);
   margin-bottom: 16px;
   display: flex;
   align-items: center;
@@ -327,14 +340,15 @@ html, body {
   border: 1px solid var(--border);
   background: var(--paper);
   font-family: 'DM Mono', monospace;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
+  font-weight: 400;
   color: var(--ink);
   outline: none;
   border-radius: 1px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.add-input::placeholder { color: #c0b8ad; }
+.add-input::placeholder { color: #8b8278; }
 
 .add-input:focus, .add-select:focus {
   border-color: var(--gold);
@@ -391,14 +405,15 @@ html, body {
 }
 
 .filter-chip {
-  padding: 6px 14px;
+  padding: 7px 14px;
   border: 1px solid var(--border);
   background: var(--white);
   font-family: 'DM Mono', monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.18em;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ash);
+  color: var(--ink2);
   cursor: pointer;
   border-radius: 1px;
   transition: all 0.15s;
@@ -604,9 +619,10 @@ html, body {
 
 .empty-state p {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem;
-  font-weight: 300;
+  font-size: 1.5rem;
+  font-weight: 500;
   font-style: italic;
+  color: var(--ink2);
 }
 
 /* ── Modals (Edit & Confirm Delete) ──────────────────────────────────── */
